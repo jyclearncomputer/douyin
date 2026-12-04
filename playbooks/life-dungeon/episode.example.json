@@ -1,4 +1,7 @@
 {
+  "layout": "fullscreen",
+  "title_overlay_seconds": 3.6,
+  "transition_seconds": 0.35,
   "series_title": "人生副本",
   "episode_title_lines": [
     "辞掉大厂去摆早餐摊",
@@ -11,91 +14,141 @@
     "name": "zh-CN-YunxiNeural",
     "rate": "+6%",
     "pitch": "+0Hz",
-    "line_pause": 0.22,
-    "scene_pause": 0.35
+    "line_pause": 0.20,
+    "scene_pause": 0.28
   },
   "character_bible": "a 27-year-old Chinese young man with neat short black hair, light under-eye circles, calm and resilient expression, wearing a faded charcoal hoodie under a dark navy canvas apron, realistic anime proportions",
-  "style_prompt": "cinematic Japanese anime illustration, semi-realistic painterly shading, rich atmospheric lighting, detailed everyday Chinese urban street scene, subtle film grain, moody warm tungsten and cool pre-dawn blue contrast, clean composition, no text, no watermark, 16:9 aspect ratio",
+  "style_prompt": "cinematic Japanese anime movie still, semi-realistic painterly shading, rich atmospheric lighting, detailed everyday Chinese urban street scene, subtle film grain, moody warm tungsten and cool pre-dawn blue contrast, full-bleed vertical composition, no text, no watermark, 9:16 vertical aspect ratio",
   "publish_caption": "凌晨三点半，蒸笼刚冒出白烟。今天体验的人生副本是：辞掉大厂去摆早餐摊的95后。如果月入过万但每天只能睡五个小时，换你你干不干？下一期想体验什么人生副本，评论区告诉我！ #人生副本 #摆摊创业 #打工人 #故事",
   "scenes": [
     {
       "id": "S01",
-      "stage": "① 副本载入（前 3 秒钩子）",
+      "stage": "① 副本载入（开场钩子）",
       "shot_type": "Medium close-up",
-      "emotion": "克制、略带疲惫却平静",
+      "motion": "zoom_in",
+      "voice_rate": "+4%",
+      "voice_pitch": "+0Hz",
+      "ambience": "dawn_city",
+      "sfx": "switch_click",
+      "emotion": "冷静、带凌晨雾气氛围",
       "i2v_recommended": true,
-      "i2v_motion_prompt": "Slow push-in camera, thick white steam rising naturally from bamboo steamers under warm streetlamp glow, young man's eyes blinking calmly as he flips a pancake",
-      "visual_desc": "凌晨三点半的街角早餐车，暖黄吊灯照亮升腾的白雾，主角系着深蓝帆布围裙站在蒸笼与煎饼铛前，冷蓝夜色背景里只有这一盏亮灯。",
-      "image_prompt": "Medium close-up of {character_bible}, standing behind a small Chinese street breakfast cart at 3:30 AM, thick warm steam rising from bamboo steamers and an iron crepe griddle under a single hanging warm tungsten bulb, quiet dark blue empty city street behind him, {style_prompt}",
+      "visual_desc": "凌晨三点半空寂街角，一盏暖黄吊灯照亮早餐车蒸笼升腾的白雾，主角系着深蓝围裙站在铁板前。",
+      "image_prompt": "Vertical 9:16 medium close-up of {character_bible} behind a small Chinese street breakfast cart at 3:30 AM, thick warm steam rising from bamboo steamers under a single hanging tungsten lamp, quiet dark blue street behind, {style_prompt}",
       "media": "",
       "lines": [
         "凌晨三点半，蒸笼刚冒出白烟。",
-        "今天体验的人生副本是，辞掉大厂去摆早餐摊的九五后。",
-        "收款码刚响完第七十八声，天边才刚刚泛白。"
+        "今天体验的人生副本是，辞掉大厂去摆早餐摊的九五后。"
       ]
     },
     {
       "id": "S02",
-      "stage": "② 起因与破冰细节",
-      "shot_type": "Over-the-shoulder close-up",
-      "emotion": "冷静回溯、带一点释然",
+      "stage": "① 副本载入（细节特写）",
+      "shot_type": "Close-up detail",
+      "motion": "pan_right",
+      "voice_rate": "+6%",
+      "voice_pitch": "+0Hz",
+      "ambience": "dawn_city",
+      "sfx": "phone_ping",
+      "emotion": "克制干脆",
       "i2v_recommended": false,
-      "i2v_motion_prompt": "",
-      "visual_desc": "主角坐在租来的老旧单间书桌前，笔记本屏幕亮着离职交接表，桌上放着一张皱巴巴的二手三轮车收据和三千八百元现金记账本。",
-      "image_prompt": "Over-the-shoulder medium shot of {character_bible}, sitting in a tiny dim Chinese rental apartment at night, laptop showing a plain exit checklist, hand resting near a handwritten budget notebook and a receipt for a second-hand food cart, {style_prompt}",
+      "visual_desc": "铁板上金黄煎饼与手边亮起的收款二维码特写，冷蓝天色刚刚泛白。",
+      "image_prompt": "Vertical 9:16 close-up of hands flipping a crispy golden Chinese jianbing on a steaming iron griddle beside a glowing mobile payment speaker in early pre-dawn light, {style_prompt}",
       "media": "",
       "lines": [
-        "半年前你还在写字楼里改第十七版方案，凌晨两点打车回家。",
-        "离职那天，你花三千八收了辆二手电动早餐车，又跟着楼下阿姨学了七天调面糊。",
-        "出摊第一天只卖出十九份，扣掉菜钱赚了七十二块，可你心里居然格外踏实。"
+        "收款码刚响完第七十八声，天边才刚刚泛白。"
       ]
     },
     {
       "id": "S03",
-      "stage": "③ 升级与外部碰撞",
-      "shot_type": "Wide establishing shot",
-      "emotion": "节奏加快、微扬的成就感",
-      "i2v_recommended": true,
-      "i2v_motion_prompt": "Gentle pan right across commuters lining up at the breakfast cart in golden morning sunlight, steam drifting past, hands passing paper bags smoothly",
-      "visual_desc": "清晨七点半地铁口，阳光斜照在早餐车上，六七位背着双肩包的上班族排起小队，主角动作利落打蛋刷酱装袋，前同事站在队尾惊讶地认出他。",
-      "image_prompt": "Wide cinematic shot of {character_bible} efficiently making Chinese jianbing at a busy subway entrance at 7:30 AM, a neat line of young office commuters waiting in warm golden morning light, one former colleague in a suit looking surprised at the end of the queue, {style_prompt}",
+      "stage": "② 起因回溯（大厂加班）",
+      "shot_type": "Side medium shot",
+      "motion": "zoom_out",
+      "voice_rate": "+4%",
+      "voice_pitch": "-2Hz",
+      "ambience": "office_night",
+      "sfx": "keyboard",
+      "emotion": "疲惫自嘲",
+      "i2v_recommended": false,
+      "visual_desc": "半年前深夜两点冷白灯光的格子间，电脑满屏修改意见，手边一杯冷咖啡。",
+      "image_prompt": "Vertical 9:16 moody shot of {character_bible} exhausted in a cold blue late-night office cubicle at 2 AM staring at a glowing laptop screen with a half-empty iced coffee, {style_prompt}",
       "media": "",
       "lines": [
-        "第二个月，你摸清了地铁口的早高峰，提前备好脆饼和豆浆，出餐压到四十秒一份。",
-        "有天在队尾撞见以前部门的同事，他愣了半天，小声问你真不打算回公司了。",
-        "你笑了笑没接话，把加了双蛋的煎饼递过去，顺手翻开手机看了一眼本月流水，一万四千六。"
+        "半年前你还在写字楼里改第十七版方案，凌晨两点打车回家。"
       ]
     },
     {
       "id": "S04",
-      "stage": "④ 危机与真实代价",
-      "shot_type": "Close-up moody shot",
-      "emotion": "低沉、写实、不煽情",
-      "i2v_recommended": true,
-      "i2v_motion_prompt": "Heavy rain falling across blue awning, raindrops dripping slowly from the edge, camera slowly pulls back from the lone breakfast cart",
-      "visual_desc": "突降大雨的清晨，主角躲在早餐车塑料雨棚下，雨点打湿了裤脚，一大盆调好的面糊只卖出去不到四分之一，神情安静而疲惫。",
-      "image_prompt": "Moody close-up of {character_bible} sheltering beneath a blue plastic rain tarp over his breakfast cart during a cold heavy morning downpour, wet cuffs, a nearly full steel bucket of unused batter beside him, empty rain-slicked sidewalk, cool desaturated tones, {style_prompt}",
+      "stage": "② 破冰起步（第一笔收入）",
+      "shot_type": "Detail shot",
+      "motion": "pan_up",
+      "voice_rate": "+6%",
+      "voice_pitch": "+1Hz",
+      "ambience": "dawn_city",
+      "sfx": "phone_ping",
+      "emotion": "踏实微暖",
+      "i2v_recommended": false,
+      "visual_desc": "出租屋暖黄台灯下，三千八百元二手三轮车收据和手写记账本上的第一天利润七十二元。",
+      "image_prompt": "Vertical 9:16 atmospheric overhead close-up of a handwritten Chinese ledger notebook, a receipt for a second-hand food cart, and folded cash under a warm desk lamp in a modest apartment, {style_prompt}",
       "media": "",
       "lines": [
-        "可真干了才知道，这行根本不是网上说的自由躺赚。",
-        "连续下三天暴雨，一早备好的三十斤面糊全砸在手里，那天倒贴了两百多。",
-        "每天九点半就得强迫自己闭眼，朋友聚会你再也没去过，手腕也贴上了膏药。"
+        "离职那天你花三千八收了辆二手餐车，第一天只卖出十九份，扣掉菜钱赚了七十二块，心里却格外踏实。"
       ]
     },
     {
       "id": "S05",
-      "stage": "⑤ 克制收束与余韵",
-      "shot_type": "Medium-wide side view",
-      "emotion": "平静、温暖、留白收尾",
-      "i2v_recommended": false,
-      "i2v_motion_prompt": "",
-      "visual_desc": "上午九点半收摊后，清晨阳光洒在空街上，主角擦干净铁板，坐在一张塑料矮凳上喝着剩下的温豆浆，远处城市车流缓缓驶过。",
-      "image_prompt": "Medium-wide side shot of {character_bible} sitting on a small plastic stool beside his spotless cleaned breakfast cart at 9:30 AM, sipping a warm cup of soy milk in soft sunlit morning air, calm half-smile, ordinary Chinese neighborhood street waking up behind him, {style_prompt}",
+      "stage": "③ 升级高光（早高峰排队）",
+      "shot_type": "Wide establishing shot",
+      "motion": "pan_left",
+      "voice_rate": "+9%",
+      "voice_pitch": "+2Hz",
+      "ambience": "dawn_city",
+      "sfx": "footsteps_echo",
+      "emotion": "轻快流畅、微扬成就感",
+      "i2v_recommended": true,
+      "visual_desc": "清晨七点半地铁口金色阳光斜照，上班族排起小队，主角四十秒一份利落出餐。",
+      "image_prompt": "Vertical 9:16 golden-hour morning street scene outside a busy Chinese subway entrance at 7:30 AM, office commuters lining up at the steaming breakfast cart while {character_bible} works briskly, {style_prompt}",
       "media": "",
       "lines": [
-        "九点半收完摊，你把铁板擦得发亮，坐在矮凳上喝完最后半杯温豆浆。",
-        "不用再猜老板的心思，但每一块毛利都要拿睡眠和体力去换。",
-        "风里还带着葱花味，你记完今天的账，骑上三轮车往菜市场走去。"
+        "第二个月你摸清了地铁口早高峰，出餐压到四十秒一份。",
+        "队尾撞见以前部门的同事问你还回不回公司，你笑着递上双蛋煎饼，手机里这个月流水已经一万四千六。"
+      ]
+    },
+    {
+      "id": "S06",
+      "stage": "④ 危机与真实代价",
+      "shot_type": "Moody close-up",
+      "motion": "zoom_in",
+      "voice_rate": "-3%",
+      "voice_pitch": "-3Hz",
+      "ambience": "rain_wind",
+      "sfx": "heartbeat_low",
+      "emotion": "低沉写实、毫不煽情",
+      "i2v_recommended": true,
+      "visual_desc": "连续暴雨的冷灰清晨，主角躲在蓝色塑料雨棚下，身旁一大桶未卖完的面糊，空荡雨街反光。",
+      "image_prompt": "Vertical 9:16 moody rainy morning close-up of {character_bible} beneath a blue plastic rain tarp over his breakfast cart during a cold downpour, unused batter bucket beside him, empty wet street, {style_prompt}",
+      "media": "",
+      "lines": [
+        "可真干了才知道，这行根本不是网上说的自由躺赚。",
+        "连下三天暴雨，三十斤面糊全砸在手里，那天倒贴两百多，手腕也贴上了膏药。"
+      ]
+    },
+    {
+      "id": "S07",
+      "stage": "⑤ 克制余韵收尾",
+      "shot_type": "Wide side view",
+      "motion": "zoom_out",
+      "voice_rate": "+0%",
+      "voice_pitch": "-1Hz",
+      "ambience": "dawn_city",
+      "sfx": "morning_chime",
+      "emotion": "平静、温暖、留白",
+      "i2v_recommended": false,
+      "visual_desc": "上午九点半阳光铺满老街，主角把铁板擦得发亮，坐在塑料矮凳上喝着温豆浆看城市车流。",
+      "image_prompt": "Vertical 9:16 poetic morning sunlight shot of {character_bible} sitting on a plastic stool beside his spotless breakfast cart at 9:30 AM sipping warm soy milk, gentle city street waking up behind him, {style_prompt}",
+      "media": "",
+      "lines": [
+        "九点半收完摊，你把铁板擦得发亮，喝完最后半杯温豆浆。",
+        "不用再猜老板的心思，但每一块毛利都要拿睡眠和体力去换。记完今天的账，你骑上车往菜市场走去。"
       ]
     }
   ]

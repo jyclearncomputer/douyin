@@ -43,7 +43,7 @@ def main() -> None:
     total_chars = 0
     for sc in scenes:
         for ln in sc.get("lines") or []:
-            text = ln.strip()
+            text = (ln.get("text") if isinstance(ln, dict) else str(ln) or "").strip()
             if text:
                 clean_lines.append(text)
                 total_chars += len(text)
@@ -57,20 +57,22 @@ def main() -> None:
         f"# {series}｜{title_str} — 配音导演稿与分镜表",
         "",
         f"- 总字数：约 **{total_chars} 字**（按 4.2 字/秒估算，成片约 **{est_sec} 秒**）",
-        f"- 推荐声线：`{(ep.get('voice') or {}).get('name', 'zh-CN-YunxiNeural')}`｜语速：`{(ep.get('voice') or {}).get('rate', '+6%')}`",
+        f"- 推荐声线：`{(ep.get('voice') or {}).get('name', 'zh-CN-YunxiNeural')}`｜默认语速：`{(ep.get('voice') or {}).get('rate', '+6%')}`",
         "",
     ]
     for idx, sc in enumerate(scenes, 1):
         sid = sc.get("id", f"S{idx:02d}")
         dir_md += [
             f"## {sid}｜{sc.get('stage', '')}",
-            f"- **情绪与语气**：{sc.get('emotion', '克制平稳')}",
+            f"- **情绪与语气**：{sc.get('emotion', '克制平稳')}（语速 `{sc.get('voice_rate', '默认')}` / 音高 `{sc.get('voice_pitch', '默认')}`）",
             f"- **画面内容**：{sc.get('visual_desc', '')}",
-            f"- **镜头类型**：{'⭐ 建议图生视频（5s 动态）' if sc.get('i2v_recommended') else '静态 16:9 插画 + 自动推拉运镜'}",
+            f"- **镜头与声音**：{'⭐ 建议图生视频（5s 动态）' if sc.get('i2v_recommended') else '静态 9:16 竖屏插画 + 动态运镜'} ｜ 运镜 `{sc.get('motion', 'auto')}` ｜ 环境音 `{sc.get('ambience', '无')}` ｜ 音效 `{sc.get('sfx', '无')}`",
             "- **旁白台词**：",
         ]
         for ln in sc.get("lines") or []:
-            dir_md.append(f"  > {ln}")
+            txt = (ln.get("text") if isinstance(ln, dict) else str(ln) or "").strip()
+            if txt:
+                dir_md.append(f"  > {txt}")
         dir_md.append("")
     directed_path = out_dir / "voiceover_directed.md"
     directed_path.write_text("\n".join(dir_md), encoding="utf-8")
@@ -85,17 +87,18 @@ def main() -> None:
         "## 固定画风后缀（Style Prompt）",
         f"```text\n{style_prompt}\n```",
         "",
-        "> 建议生成比例统一设为 **16:9（如 1920×1080 或 1280×720）**，保存为 `media/S01.png`、`media/S02.png`……并填回 `episode.json` 的 `scenes[i].media` 字段（图生视频可直接填 `.mp4`）。",
+        "> 建议生成比例统一设为 **9:16 满屏竖屏（如 1080×1920 或 768×1376）**，保存为 `media/S01.png`、`media/S02.png`……并填回 `episode.json` 的 `scenes[i].media` 字段（图生视频可直接填 `.mp4`）。",
         "",
     ]
     for idx, sc in enumerate(scenes, 1):
         sid = sc.get("id", f"S{idx:02d}")
         full_prompt = assemble_prompt(sc, char_bible, style_prompt)
-        tag = "【重点：建议生成图后转 5s 图生视频】" if sc.get("i2v_recommended") else "【静态 16:9 插画即可】"
+        tag = "【重点：建议生成图后转 5s 图生视频】" if sc.get("i2v_recommended") else "【9:16 静态插画 + 自动运镜即可】"
         prompt_md += [
             f"### {sid} · {sc.get('stage', '')} {tag}",
             f"- **中文画面描述**：{sc.get('visual_desc', '')}",
-            "- **完整生图提示词（16:9）**：",
+            f"- **运镜与声音设计**：运镜 `{sc.get('motion', 'auto')}` ｜ 环境音 `{sc.get('ambience', '无')}` ｜ 音效 `{sc.get('sfx', '无')}`",
+            "- **完整生图提示词（9:16 竖屏满画幅）**：",
             f"```text\n{full_prompt}\n```",
         ]
         if sc.get("i2v_recommended") and sc.get("i2v_motion_prompt"):

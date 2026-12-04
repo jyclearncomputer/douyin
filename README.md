@@ -16,16 +16,16 @@
 │   ├── content-calendar-and-sop.md                  # 每周拆解→复刻排期、筛选漏斗、发布前 8 项检查与复盘诊断表
 │   └── douyin-open-cli-guide.md                     # 抖音官方 CLI 安装、授权、拆解 4 件套命令与安全投稿避坑指南
 ├── playbooks/
-│   └── life-dungeon/                                # 【专题可产出方案包】「今天要体验的人生副本是……」全套实战方案
-│       ├── README.md                                # 基于 4 条 8.5W~62.5W 赞真实爆款拆解：文案/图片/配音/剪辑完整手册
-│       ├── episode.example.json                     # 完整可运行的 100% 原创示范剧集 JSON
+│   └── life-dungeon/                                # 【专题可产出方案包 v2.0】「今天要体验的人生副本是……」沉浸全屏方案
+│       ├── README.md                                # 基于真实爆款拆解与真机体验：文案/9:16全屏多镜/三层音轨/剪辑手册
+│       ├── episode.example.json                     # v2.0 示范剧集 JSON（含分镜运镜、分镜情绪语速、环境音与剧情音效）
 │       └── scripts/
-│           ├── export_production_pack.py            # 一键导出纯净配音稿、情绪导演稿与逐镜 AI 生图/图生视频提示词清单
-│           └── build_life_dungeon_video.py          # 一键配音(edge-tts/自录)+精确字幕同步+三段式 9:16 竖屏自动剪辑混音
+│           ├── export_production_pack.py            # 一键导出纯净配音稿、情绪导演稿与逐镜 9:16 AI 生图/图生视频提示词
+│           └── build_life_dungeon_video.py          # 一键情绪配音+人声闪避BGM+环境音/音效+9:16全屏高频切镜与开场标题淡出
 ├── skills/
-│   └── life-dungeon-video/                          # 【可复用 Agent Skill】输入一句人生副本设定即可驱动全流程产出
-│       ├── SKILL.md                                 # 7 步端到端执行规范
-│       └── references/                              # 文案规范 / 视觉与提示词词库 / 配音与剪辑坐标参数
+│   └── life-dungeon-video/                          # 【可复用 Agent Skill v2.0】输入一句人生副本设定即可驱动全流程产出
+│       ├── SKILL.md                                 # 7 步端到端执行规范（9:16全屏 / 4-7秒切镜 / 三层电影音轨）
+│       └── references/                              # 文案规范 / 9:16视觉与提示词 / 情绪配音、音效与混音参数
 ├── templates/
 │   ├── viral-deconstruction-template.md             # 标准化《爆款逆向拆解与同款复刻工单》模板
 │   ├── script-templates.md                          # 5 类原创同款脚本模板与黄金 3 秒钩子句式库
@@ -56,17 +56,17 @@
 
 ---
 
-## 专题实战示例：「今天要体验的人生副本是……」一键跑通
+## 专题实战示例：「今天要体验的人生副本是……」一键跑通（v2.0 沉浸全屏版）
 
-仓库内置了基于真实 8.5 万～62.5 万赞爆款逆向拆解而成的完整专题方案包（含 Skill + 提示词导出 + 自动配音剪辑脚本），详细方法论见 [`playbooks/life-dungeon/README.md`](playbooks/life-dungeon/README.md)：
+仓库内置了基于真实 8.5 万～62.5 万赞爆款逆向拆解与真机体验迭代的完整专题方案包（**9:16 满屏无留白 + 开场 3.5 秒标题自动淡出 + 4～7 秒高频切镜 + 情绪旁白/闪避 BGM/环境音与拟音三层混音**），详细方法论见 [`playbooks/life-dungeon/README.md`](playbooks/life-dungeon/README.md)：
 
 ```bash
-# 1. 导出纯净配音稿、导演稿与逐镜 16:9 AI 生图 / 图生视频提示词清单
+# 1. 导出纯净配音稿、导演稿与逐镜 9:16 AI 生图 / 图生视频提示词清单
 python3 playbooks/life-dungeon/scripts/export_production_pack.py \
   --episode playbooks/life-dungeon/episode.example.json \
   --out-dir output/life_demo/pack
 
-# 2. 一键完成中文分句配音、精确 SRT/硬字幕同步、三段式 9:16 竖屏剪辑与 BGM 混音
+# 2. 一键完成情绪分句配音、三层电影音轨混音、9:16 全屏高频切镜与精确字幕同步
 python3 playbooks/life-dungeon/scripts/build_life_dungeon_video.py \
   --episode playbooks/life-dungeon/episode.example.json \
   --out-dir output/life_demo/video

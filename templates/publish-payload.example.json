@@ -1,0 +1,7 @@
+{
+  "video_id": "<由 douyin-open-cli video upload 返回的加密 video_id>",
+  "text": "本周抖音 AI 与科技高赞热门 TOP 4 速览：即梦 AI 志怪短片、年终总结封神提示词、钙钛矿薄膜科普、两个 AI 电话“认亲”切机器语言。你最关注哪一条？ #AI科技 #热门盘点 #人工智能",
+  "custom_cover_image_url": "<可选：由 douyin-open-cli video upload-image 返回的 image_id>",
+  "private_status": 1,
+  "publish_way": 0
+}

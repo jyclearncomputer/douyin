@@ -1,0 +1,60 @@
+{
+  "theme": "cyber_dark",
+  "badge": "DOUYIN WEEKLY  ·  AI & 科技热门速览",
+  "intro_title_line1": "本周抖音 AI 科技",
+  "intro_title_line2": "高赞热门 TOP 4",
+  "intro_subtitle": "基于抖音开放 CLI 近 7 天高赞数据精选",
+  "intro_footer": "滑走别急 · 20 秒看完近期高赞 AI 科技热点",
+  "outro_badge": "WEEKLY RECAP  ·  AI & 科技热榜",
+  "outro_title": "本期 TOP 4 一览",
+  "outro_cta": "你最关注哪一条 AI 科技趋势？",
+  "outro_note": "数据来源：抖音开放平台官方 CLI · 仅作热点盘点参考",
+  "durations": {
+    "intro": 2.8,
+    "item": 4.2,
+    "outro": 2.8,
+    "transition": 0.45
+  },
+  "items": [
+    {
+      "rank": "TOP 01",
+      "accent": "#FBBF24",
+      "likes": "53.0万 赞",
+      "tag": "AIGC 短片",
+      "author": "@志怪AI",
+      "title": "即梦 AI 志怪短片《勾魂》番外篇爆火",
+      "summary": "全片由即梦 AI 制作，中式志怪喜剧脑洞拉满，近 7 天点赞突破 53 万。",
+      "cover": "output/covers/cover_1.jpg"
+    },
+    {
+      "rank": "TOP 02",
+      "accent": "#2DD4BF",
+      "likes": "8.3万 赞",
+      "tag": "AI 办公效率",
+      "author": "@橘某人（AI版）",
+      "title": "写年终总结的封神 AI 提示词",
+      "summary": "拒绝按月流水账，用「难题 → 动作 → 业务结果」提炼亮点，并标出待补量化数据。",
+      "cover": "output/covers/cover_2.jpg"
+    },
+    {
+      "rank": "TOP 03",
+      "accent": "#60A5FA",
+      "likes": "5.0万 赞",
+      "tag": "前沿科技科普",
+      "author": "@科技公元",
+      "title": "钙钛矿薄膜：告别有线充电的未来？",
+      "summary": "探访光伏「新物种」钙钛矿，探索门锁十年不充电、超低成本发电的新趋势。",
+      "cover": "output/covers/cover_3.jpg"
+    },
+    {
+      "rank": "TOP 04",
+      "accent": "#C084FC",
+      "likes": "3.9万 赞",
+      "tag": "AI 热点出圈",
+      "author": "@凤凰AI",
+      "title": "两个 AI 打电话一秒「认亲」切机器语言",
+      "summary": "订房与酒店 AI 识别彼此身份后瞬间切换 GibberLink 音频协议，引发全网热议。",
+      "cover": "output/covers/cover_4.jpg"
+    }
+  ]
+}

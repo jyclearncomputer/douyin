@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Render outputs & temporary media
+output/
+work/
+tmp/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+
+# Local secrets / auth state (never commit Douyin tokens or keys)
+.env
+.env.*
+auth/
+*token*
+*secret*
+publish_result.json
+upload_video.json
+upload_image.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

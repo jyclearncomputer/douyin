@@ -1,6 +1,6 @@
 # 抖音官方 CLI（`douyin-open-cli`）实操手册
 
-本手册整理自抖音开放平台官方客户端 `douyin-open-cli`（已实测 v1.0.4）与日常选题、分析、投稿的真实踩坑经验，方便后续随时查阅或在新机器上快速复现。
+本手册整理自抖音开放平台官方客户端 `douyin-open-cli`（已实测 v1.0.4）在「对标发现 → 爆款逆向拆解 → 安全投稿 → 复盘」链路中的高频命令与避坑经验。
 
 ---
 
@@ -54,40 +54,38 @@ douyin-open-cli user profile
 
 ---
 
-## 3. 选题与复盘高频命令
+## 3. 爆款逆向拆解 4 件套命令
 
-### 搜索近 7 天高赞视频（V3 搜索）
+### ① 搜同赛道近 7 天高赞对标样本
 
 ```sh
 # sort-type: 0=综合, 1=最多点赞, 2=最新发布
 # publish-time: 0=不限, 1=一天内, 7=七天内, 180=半年内
 douyin-open-cli search video --keyword "AI" --publish-time 7 --sort-type 1 --count 10
-douyin-open-cli search all --keyword "科技" --publish-time 7 --sort-type 1 --count 10
-douyin-open-cli search image-text --keyword "提示词" --sort-type 1 --count 10
 ```
 
-### 提取视频正文文本与详情
+### ② 查四维互动数据（计算藏/赞、评/赞、转/赞，定位爆款引擎）
 
 ```sh
 douyin-open-cli video get --video-id <作品ID>
+```
+
+### ③ 提画面线索与完整口播/字幕文案（拆前 3 秒与叙事骨架）
+
+```sh
 douyin-open-cli video text --video-id <作品ID>
 ```
 
-### 查评论区痛点（用于方案五选题或作品复盘）
+> 实测 `video text` 返回的 `high_quality_text` 不仅包含口播/字幕正文，还常包含关键帧画面描述（如人物、场景、醒目花字），非常适合逆向分析开头视觉钩子。
+
+### ④ 抓高赞评论与楼中楼（反推爆款触发点与新选题痛点）
 
 ```sh
 douyin-open-cli comment list --video-id <作品ID> --page-size 20
 douyin-open-cli comment reply-list --video-id <作品ID> --comment-id <父评论ID> --page-size 20
 ```
 
-### 查本人已发布作品与个人记录
-
-```sh
-douyin-open-cli video list --count 20
-douyin-open-cli user favorites --count 20
-douyin-open-cli user likes --count 20
-douyin-open-cli user follower-count
-```
+> 以上 ②③④ 已一键封装在 `scripts/analyze_viral_video.py` 中。
 
 ---
 
@@ -117,5 +115,5 @@ douyin-open-cli video publish --data @publish.json --yes
 
 ## 5. 官方 CLI 已知能力边界
 
-- **支持**：扫码授权、V3 搜索（综合/视频/图文/用户/图搜）、本人作品与详情/文本提取、收藏/喜欢/观看与搜索历史、评论查询与回复、上传视频与封面并投稿、AI 分身管理。
-- **不支持**：他人视频 MP4 原片下载、音乐搜索自动配乐、直播开播/推流。因此本仓库所有制作方案均基于「官方公开元数据 + 原创重组剪辑 + 原创无版权背景音」合规路线设计。
+- **支持**：扫码授权、V3 搜索（综合/视频/图文/用户/图搜）、作品四维互动数据与 `video text` 画面/文案解析、评论与楼中楼查询/回复、本人作品与个人记录查询、上传视频与封面并投稿、AI 分身管理。
+- **不支持**：他人视频 MP4 原片下载、音乐搜索自动配乐、直播开播/推流。本仓库以「官方数据逆向拆解爆款思路 → 产出 100% 原创同款」为核心设计，天然契合平台规则与合规边界。

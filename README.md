@@ -1,6 +1,8 @@
-# 抖音爆款视频制作方案与自动化工具库
+# 抖音爆款逆向拆解与「同款复刻」持续运作库
 
-基于抖音开放平台官方客户端 **`douyin-open-cli`** 与 **`ffmpeg` + Python (Pillow)** 构建的抖音短视频持续运作方案库，覆盖 **选题采集 → 脚本模板 → 9:16 竖屏动效出片 → 私密质检与安全投稿 → 复盘迭代** 全链路。
+基于抖音开放平台官方客户端 **`douyin-open-cli`** 与 **`ffmpeg` + Python (Pillow)** 构建的短视频持续运作工具库。
+
+> **核心定位**：不是「汇总或总结别人的爆款视频」，而是通过官方 CLI 抓取高赞对标样本的四维互动比、画面/文案结构与高赞热评，**逆向拆解其制作思路与爆款原因，抽象出可复用的爆款骨架，再替换题材与原创素材去制作 100% 原创同款爆款**。
 
 ---
 
@@ -8,19 +10,34 @@
 
 ```text
 .
-├── README.md                              # 总览与快速开始
+├── README.md                                        # 总览与持续运作快速上手
 ├── docs/
-│   ├── viral-playbooks.md                 # 5 套可持续运作的爆款视频制作方案（钩子/节奏/安全区/合规）
-│   ├── content-calendar-and-sop.md        # 每周内容排期、选题漏斗、发布前 8 项检查与复盘闭环
-│   └── douyin-open-cli-guide.md           # 抖音官方 CLI 安装、授权、搜索、评论与投稿避坑手册
+│   ├── viral-playbooks.md                           # 通用方法论：7 维爆款逆向拆解框架 + 5 大爆款模型「同款复刻」方案
+│   ├── content-calendar-and-sop.md                  # 每周拆解→复刻排期、筛选漏斗、发布前 8 项检查与复盘诊断表
+│   └── douyin-open-cli-guide.md                     # 抖音官方 CLI 安装、授权、拆解 4 件套命令与安全投稿避坑指南
+├── playbooks/
+│   └── life-dungeon/                                # 【专题可产出方案包】「今天要体验的人生副本是……」全套实战方案
+│       ├── README.md                                # 基于 4 条 8.5W~62.5W 赞真实爆款拆解：文案/图片/配音/剪辑完整手册
+│       ├── episode.example.json                     # 完整可运行的 100% 原创示范剧集 JSON
+│       └── scripts/
+│           ├── export_production_pack.py            # 一键导出纯净配音稿、情绪导演稿与逐镜 AI 生图/图生视频提示词清单
+│           └── build_life_dungeon_video.py          # 一键配音(edge-tts/自录)+精确字幕同步+三段式 9:16 竖屏自动剪辑混音
+├── skills/
+│   └── life-dungeon-video/                          # 【可复用 Agent Skill】输入一句人生副本设定即可驱动全流程产出
+│       ├── SKILL.md                                 # 7 步端到端执行规范
+│       └── references/                              # 文案规范 / 视觉与提示词词库 / 配音与剪辑坐标参数
 ├── templates/
-│   ├── script-templates.md                # 5 类爆款脚本填空模板与黄金 3 秒钩子句式
-│   ├── digest-config.example.json         # 盘点视频渲染器配置模板
-│   └── publish-payload.example.json       # 安全投稿 JSON 模板（默认私密）
+│   ├── viral-deconstruction-template.md             # 标准化《爆款逆向拆解与同款复刻工单》模板
+│   ├── script-templates.md                          # 5 类原创同款脚本模板与黄金 3 秒钩子句式库
+│   ├── original-cards-config.example.json           # 100% 原创同款卡片视频配置示例（无任何他人素材）
+│   ├── publish-payload.example.json                 # 安全投稿 JSON 模板（默认仅自己可见）
+│   └── digest-config.example.json                   # （可选辅线）盘点类视频配置模板
 └── scripts/
-    ├── fetch_hot_topics.py                # 调用官方 CLI 拉取热门视频，生成选题报告与渲染草稿
-    ├── render_digest_video.py             # 一键渲染 1080×1920 竖屏动效盘点视频、自定义封面与预览图
-    └── publish_video.py                   # 带账号/排重核验与二次确认的官方 CLI 安全投稿脚本
+    ├── fetch_hot_topics.py                          # 第 1 步：按垂类关键词搜索近 7 天高赞对标视频候选池
+    ├── analyze_viral_video.py                       # 第 2 步：一键拆解对标视频（互动比诊断 + 画面/文案 + 高赞热评 + 同款草稿）
+    ├── render_original_cards.py                     # 第 3 步（卡片类）：渲染 100% 原创同款 9:16 干货/对比/模板短视频
+    ├── publish_video.py                             # 第 4 步：带账号/排重核验与二次确认的官方 CLI 安全投稿脚本
+    └── render_digest_video.py                       # （可选辅线）多条目热榜盘点渲染脚本
 ```
 
 ---
@@ -28,7 +45,10 @@
 ## 环境依赖
 
 1. **抖音官方 CLI**：`douyin-open-cli`（安装与扫码授权见 [`docs/douyin-open-cli-guide.md`](docs/douyin-open-cli-guide.md)）
-2. **Python 3.10+** 与 **Pillow**：`pip install pillow`
+2. **Python 3.10+**、**Pillow** 与 **edge-tts**（免费中文自动配音）：
+   ```bash
+   pip install pillow edge-tts
+   ```
 3. **FFmpeg** 与 **思源黑体 CJK**（Ubuntu / Debian）：
    ```bash
    sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-cjk
@@ -36,61 +56,93 @@
 
 ---
 
-## 快速跑通一期「高赞热门 TOP 4」短视频
+## 专题实战示例：「今天要体验的人生副本是……」一键跑通
 
-### 第 1 步：拉取近期高赞选题并下载封面
+仓库内置了基于真实 8.5 万～62.5 万赞爆款逆向拆解而成的完整专题方案包（含 Skill + 提示词导出 + 自动配音剪辑脚本），详细方法论见 [`playbooks/life-dungeon/README.md`](playbooks/life-dungeon/README.md)：
+
+```bash
+# 1. 导出纯净配音稿、导演稿与逐镜 16:9 AI 生图 / 图生视频提示词清单
+python3 playbooks/life-dungeon/scripts/export_production_pack.py \
+  --episode playbooks/life-dungeon/episode.example.json \
+  --out-dir output/life_demo/pack
+
+# 2. 一键完成中文分句配音、精确 SRT/硬字幕同步、三段式 9:16 竖屏剪辑与 BGM 混音
+python3 playbooks/life-dungeon/scripts/build_life_dungeon_video.py \
+  --episode playbooks/life-dungeon/episode.example.json \
+  --out-dir output/life_demo/video
+```
+
+---
+
+## 主力工作流：4 步完成「拆解爆款 → 制作原创同款 → 私密发布」
+
+### 第 1 步：搜索同赛道近 7 天高赞对标样本
 
 ```bash
 python3 scripts/fetch_hot_topics.py \
-  --keywords AI 科技 \
-  --topic-label "AI 科技" \
+  --keywords AI 办公 提示词 \
+  --topic-label "AI办公" \
   --publish-time 7 \
   --sort-type 1 \
-  --top 4 \
-  --download-covers \
   --out-dir output/week01
 ```
 
-会在 `output/week01/` 下生成：
-- `topics_report.md`：去重按赞排序的选题表格（含原始标题与视频文本摘要）
-- `digest_config.draft.json`：可直接编辑润色的渲染配置草稿
-- `covers/`：前 4 条热门视频的封面素材
+查看 `output/week01/topics_report.md`，挑出 1～3 条最值得学习制作思路的对标作品 ID。
 
-### 第 2 步：人工润色文案并一键渲染 9:16 竖屏成片
-
-编辑 `output/week01/digest_config.draft.json`（注入你的原创标题、看点点评，并可选配色主题 `cyber_dark` / `emerald_tech` / `editorial_warm`），然后执行渲染：
+### 第 2 步：一键逆向拆解制作思路与爆款原因
 
 ```bash
-python3 scripts/render_digest_video.py \
-  --config output/week01/digest_config.draft.json \
-  --out-dir output/week01/render
+# 方式 A：直接指定对标作品 ID
+python3 scripts/analyze_viral_video.py \
+  --video-id 7714291274303967218 \
+  --out-dir output/week01/study
+
+# 方式 B：直接拆解上一步搜出的前 3 条高赞样本
+python3 scripts/analyze_viral_video.py \
+  --from-topics output/week01/topics.json \
+  --top 3 \
+  --out-dir output/week01/study
 ```
 
-产出：
-- `output/week01/render/final.mp4`：1080×1920、30 fps、H.264 + 原创环境轻音乐（AAC 立体声）
-- `output/week01/render/cover.png`：1080×1920 自定义封面
-- `output/week01/render/preview_grid.png`：各幕关键帧拼图，方便投稿前肉眼验收排版与安全区
+脚本会自动调用 `video get`、`video text`、`comment list`，输出：
+- `deconstruction_<作品ID>.md`：**自动计算藏/赞、评/赞、转/赞并诊断起量引擎**，分离首帧画面线索与口播/字幕正文，列出高赞热评 Top 10 与高频痛点追问；
+- `clone_cards_<作品ID>.draft.json`：为你生成对应的原创同款卡片草稿骨架。
 
-> 若打算发布后在抖音 App 内使用站内热门配乐，可加 `--no-bgm` 生成静音成片，或用 `--bgm-file <音频>` 指定自有版权配乐。
+### 第 3 步：保留爆款骨架、替换原创题材并渲染同款成片
 
-### 第 3 步：安全预演 & 私密投稿
+阅读拆解工单，确定你要**保留的爆款机制**（例如「痛点反差对比 + 可直接截图照抄公式 + 评论区痛点切入」），换上你自己的**全新题材与原创文案**（可参考 [`templates/original-cards-config.example.json`](templates/original-cards-config.example.json)），运行：
 
-默认仅做账号/排重/参数预演，不上传任何文件：
+```bash
+python3 scripts/render_original_cards.py \
+  --config templates/original-cards-config.example.json \
+  --out-dir output/week01/my_clone
+```
+
+产出（100% 原创画面，不引用任何他人封面）：
+- `output/week01/my_clone/final.mp4`：1080×1920、30 fps、H.264 + 原创环境轻音乐（可传 `--bgm-file` 替换为你的口播配音，或 `--no-bgm` 在抖音 App 内配站内热歌）
+- `output/week01/my_clone/cover.png`：1080×1920 黄金钩子自定义封面
+- `output/week01/my_clone/preview_grid.png`：全幕关键帧拼图，方便投稿前核对安全区与排版
+
+> 若对标的是实拍/录屏/AIGC 微剧情类爆款，可对照拆解工单与 [`templates/script-templates.md`](templates/script-templates.md) 写出原创分镜脚本后剪辑成片，同样接入第 4 步发布。
+
+### 第 4 步：安全预演 & 私密投稿
+
+默认安全预演模式（只核对账号、视频参数和排重，不上传）：
 
 ```bash
 python3 scripts/publish_video.py \
-  --video output/week01/render/final.mp4 \
-  --cover output/week01/render/cover.png \
-  --title "本周抖音 AI 科技高赞热门 TOP 4 速览，你最关注哪一条？ #AI科技 #热门盘点 #人工智能" \
+  --video output/week01/my_clone/final.mp4 \
+  --cover output/week01/my_clone/cover.png \
+  --title "平时都在干杂活，怎么把日常琐事写成高价值业绩？3 步直接照抄 #职场干货 #年终总结 #效率提升" \
   --visibility private
 ```
 
-确认无误后，追加 `--execute` 并按终端提示输入 `YES` 提交投稿（默认先发 **仅自己可见**，在手机端「我 → 私密」真机确认播放效果后再改为公开）。
+确认无误后，追加 `--execute` 并输入 `YES` 提交投稿（默认先发 **仅自己可见**，在手机端「我 → 私密」真机验收后再转为公开）。
 
 ---
 
 ## 合规与安全约定
 
-- 本仓库所有方案均遵循抖音开放平台官方接口能力，**不下载、不搬运他人视频原片**，通过公开元数据、原创看点提炼与合规视觉重构产出内容。
-- 严禁将本地登录态、token、私钥等敏感文件提交到 Git（已在 `.gitignore` 中默认排除）。
-- 涉及 AI 生成剧情或视觉画面的作品，请按抖音内容标识规范如实添加标识。
+- **学思路、不抄袭、不搬运**：只借鉴对标爆款的钩子逻辑、叙事节奏与互动机制，内容题材、脚本、画面和音轨均需原创或拥有合法授权。
+- **不提交凭据**：本地登录态、token、私钥和临时渲染大文件均已写入 `.gitignore`。
+- **如实标注 AI 内容**：含 AI 生成视觉画面或虚构剧情的作品，发布时请按抖音平台规范添加标识。

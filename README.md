@@ -16,16 +16,16 @@
 │   ├── content-calendar-and-sop.md                  # 每周拆解→复刻排期、筛选漏斗、发布前 8 项检查与复盘诊断表
 │   └── douyin-open-cli-guide.md                     # 抖音官方 CLI 安装、授权、拆解 4 件套命令与安全投稿避坑指南
 ├── playbooks/
-│   └── life-dungeon/                                # 【专题可产出方案包 v2.0】「今天要体验的人生副本是……」沉浸全屏方案
-│       ├── README.md                                # 基于真实爆款拆解与真机体验：文案/9:16全屏多镜/三层音轨/剪辑手册
-│       ├── episode.example.json                     # v2.0 示范剧集 JSON（含分镜运镜、分镜情绪语速、环境音与剧情音效）
+│   └── life-dungeon/                                # 【专题可产出方案包 v3.0】「今天要体验的人生副本是……」纯电影沉浸版
+│       ├── README.md                                # 基于真实爆款拆解与多轮真机体验：纯人物情景9:16/零AI小字/真实乐器BGM手册
+│       ├── episode.example.json                     # v3.0 示范剧集 JSON（纯人物情景分镜 + 情绪语速 + 环境音/拟音 + 首尾音乐留白）
 │       └── scripts/
-│           ├── export_production_pack.py            # 一键导出纯净配音稿、情绪导演稿与逐镜 9:16 AI 生图/图生视频提示词
-│           └── build_life_dungeon_video.py          # 一键情绪配音+人声闪避BGM+环境音/音效+9:16全屏高频切镜与开场标题淡出
+│           ├── export_production_pack.py            # 一键导出纯净配音稿、情绪导演稿与逐镜 9:16 人物情景 AI 生图提示词
+│           └── build_life_dungeon_video.py          # 一键情绪配音+FluidSynth真实乐器自动校准BGM+环境音/拟音+零水印9:16全屏剪辑
 ├── skills/
-│   └── life-dungeon-video/                          # 【可复用 Agent Skill v2.0】输入一句人生副本设定即可驱动全流程产出
-│       ├── SKILL.md                                 # 7 步端到端执行规范（9:16全屏 / 4-7秒切镜 / 三层电影音轨）
-│       └── references/                              # 文案规范 / 9:16视觉与提示词 / 情绪配音、音效与混音参数
+│   └── life-dungeon-video/                          # 【可复用 Agent Skill v3.0】输入一句人生副本设定即可驱动纯电影沉浸全流程
+│       ├── SKILL.md                                 # 7 步端到端执行规范（纯人物情景 / 零报表零水印 / 录音棚级自动校准 BGM）
+│       └── references/                              # 文案规范 / 100% 人物情景 9:16 视觉规范 / 真实乐器 BGM 与混音参数
 ├── templates/
 │   ├── viral-deconstruction-template.md             # 标准化《爆款逆向拆解与同款复刻工单》模板
 │   ├── script-templates.md                          # 5 类原创同款脚本模板与黄金 3 秒钩子句式库
@@ -49,24 +49,24 @@
    ```bash
    pip install pillow edge-tts
    ```
-3. **FFmpeg** 与 **思源黑体 CJK**（Ubuntu / Debian）：
+3. **FFmpeg、思源黑体 CJK 与 FluidSynth 音源库**（Ubuntu / Debian；装上 FluidSynth 后自动启用真实采样钢琴/吉他/弦乐/大提琴电影配乐）：
    ```bash
-   sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-cjk
+   sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-cjk fluidsynth fluid-soundfont-gm
    ```
 
 ---
 
-## 专题实战示例：「今天要体验的人生副本是……」一键跑通（v2.0 沉浸全屏版）
+## 专题实战示例：「今天要体验的人生副本是……」一键跑通（v3.0 纯电影沉浸版）
 
-仓库内置了基于真实 8.5 万～62.5 万赞爆款逆向拆解与真机体验迭代的完整专题方案包（**9:16 满屏无留白 + 开场 3.5 秒标题自动淡出 + 4～7 秒高频切镜 + 情绪旁白/闪避 BGM/环境音与拟音三层混音**），详细方法论见 [`playbooks/life-dungeon/README.md`](playbooks/life-dungeon/README.md)：
+仓库内置了基于真实 8.5 万～62.5 万赞爆款逆向拆解与多轮真机体验迭代的完整专题方案包（**100% 人物情景 9:16 满屏无报表 + 画面零 AI 小字水印 + 开场 3.5 秒标题淡出 + FluidSynth 真实乐器 BGM 自动响度校准与柔滑闪避**），详细方法论见 [`playbooks/life-dungeon/README.md`](playbooks/life-dungeon/README.md)：
 
 ```bash
-# 1. 导出纯净配音稿、导演稿与逐镜 9:16 AI 生图 / 图生视频提示词清单
+# 1. 导出纯净配音稿、导演稿与逐镜 9:16 人物情景 AI 生图 / 图生视频提示词清单
 python3 playbooks/life-dungeon/scripts/export_production_pack.py \
   --episode playbooks/life-dungeon/episode.example.json \
   --out-dir output/life_demo/pack
 
-# 2. 一键完成情绪分句配音、三层电影音轨混音、9:16 全屏高频切镜与精确字幕同步
+# 2. 一键完成情绪分句配音、真实乐器电影 BGM 自动校准混音、9:16 纯净全屏剪辑与字幕同步
 python3 playbooks/life-dungeon/scripts/build_life_dungeon_video.py \
   --episode playbooks/life-dungeon/episode.example.json \
   --out-dir output/life_demo/video

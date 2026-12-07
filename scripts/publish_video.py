@@ -102,15 +102,38 @@ def main() -> None:
     cli = find_cli(args.cli)
     private_status, vis_label = VISIBILITY_MAP[args.visibility]
 
-    # 1. Verify login & profile
+    # 0. Detect whether the installed douyin-open-cli version still provides video upload/publish
+    video_help = subprocess.run([cli, "video", "--help"], capture_output=True, text=True).stdout
+    cli_supports_publish = ("upload" in video_help) and ("publish" in video_help)
+    if not cli_supports_publish:
+        cli_ver = subprocess.run([cli, "--version"], capture_output=True, text=True).stdout.strip() or "当前版本"
+        print(f"⚠️ 检测到本机 {cli_ver} 已下线命令行投稿命令（video upload / video publish）。")
+        print("推荐改用本仓库新增的「本机浏览器自动投稿脚本」在你本地电脑完成上传：")
+        print(
+            f"  python3 scripts/upload_creator_web.py --video \"{video_path}\""
+            + (f" --cover \"{cover_path}\"" if cover_path else "")
+            + (f" --title-file \"{Path(args.title_file).resolve()}\"" if args.title_file else f" --title \"{text}\"")
+            + f" --visibility {args.visibility}"
+        )
+        if args.execute:
+            raise RuntimeError("当前 douyin-open-cli 版本不支持命令行投稿，请改用 scripts/upload_creator_web.py。")
+
+    # 1. Verify login & optional profile
     status = run_cli_json(cli, ["auth", "status"])
     if not status.get("ok") or not status.get("data", {}).get("logged_in"):
         raise RuntimeError("当前未登录抖音开放 CLI，请先运行 douyin-open-cli auth login。")
 
-    profile = run_cli_json(cli, ["user", "profile"])
-    uinfo = profile.get("data", {}).get("data", {}).get("UserInfo", {})
-    nickname = uinfo.get("Nickname", "未知昵称")
-    unique_id = uinfo.get("UniqueId") or uinfo.get("ShortId") or "未知"
+    nickname = "已登录账号"
+    unique_id = status.get("data", {}).get("open_id", "未知")[:12] + "..."
+    user_help = subprocess.run([cli, "user", "--help"], capture_output=True, text=True).stdout
+    if "profile" in user_help:
+        try:
+            profile = run_cli_json(cli, ["user", "profile"])
+            uinfo = profile.get("data", {}).get("data", {}).get("UserInfo", {})
+            nickname = uinfo.get("Nickname", nickname)
+            unique_id = uinfo.get("UniqueId") or uinfo.get("ShortId") or unique_id
+        except Exception:
+            pass
 
     # 2. Check recent videos for duplicate awareness
     vlist = run_cli_json(cli, ["video", "list", "--count", "10"])

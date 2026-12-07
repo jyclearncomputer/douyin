@@ -24,6 +24,8 @@ auth/
 publish_result.json
 upload_video.json
 upload_image.json
+.douyin-creator-profile/
+browser_profile/
 
 # OS / Editor
 .DS_Store

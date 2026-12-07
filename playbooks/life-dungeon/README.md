@@ -50,10 +50,11 @@ python3 playbooks/life-dungeon/scripts/build_life_dungeon_video.py \
   --episode playbooks/life-dungeon/episode.example.json \
   --out-dir output/ep01/video
 
-# 3. 安全预演 & 确认后通过官方 CLI 投稿
-python3 scripts/publish_video.py \
+# 3. 本机浏览器自动上传至抖音创作者中心（默认填完表单后暂停待你最后确认发布）
+python3 scripts/upload_creator_web.py \
   --video output/ep01/video/final.mp4 \
   --cover output/ep01/video/cover.png \
   --title-file output/ep01/pack/publish_caption.txt \
-  --visibility private
+  --visibility public \
+  --ai-generated
 ```

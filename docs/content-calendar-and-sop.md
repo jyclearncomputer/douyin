@@ -8,11 +8,11 @@
 
 | 节点 | 核心动作 | 使用工具 / 脚本 | 产出物 |
 | --- | --- | --- | --- |
-| **周一** | 搜寻近 7 天垂类高赞对标样本，精选 3 条做**深度逆向拆解** | `scripts/fetch_hot_topics.py` + `scripts/analyze_viral_video.py` | 3 份《爆款拆解与同款复刻工单》（含互动比、正文结构、高赞热评） |
-| **周二** | 产出并发布第 1 条同款（高收藏工具/模板卡片类） | `scripts/render_original_cards.py` + `scripts/publish_video.py` | 100% 原创 9:16 竖屏成片 + 封面（先私密验收再公开） |
-| **周四** | 产出并发布第 2 条同款（强反差实测 / 60 秒观点深拆解） | `templates/script-templates.md` + 实拍/录屏/渲染 | 原创同款成片（验证转发率与涨粉率） |
+| **周一** | 收藏/收集同赛道近 7 天高赞对标样本，精选 3 条做**深度逆向拆解** | `douyin-open-cli user favorites` + `video text` + `scripts/analyze_viral_video.py` | 3 份《爆款拆解与同款复刻工单》（含正文结构、视觉钩子与复刻方案） |
+| **周二** | 产出并发布第 1 条同款（高收藏卡片类 / 人生副本电影类） | `scripts/render_original_cards.py`（或 `build_life_dungeon_video.py`）+ `scripts/upload_creator_web.py` | 100% 原创 9:16 竖屏成片 + 封面（本机浏览器自动上传，先核对再发布） |
+| **周四** | 产出并发布第 2 条同款（强反差实测 / 60 秒观点深拆解） | `templates/script-templates.md` + `scripts/upload_creator_web.py` | 原创同款成片（验证转发率与涨粉率） |
 | **周六** | 产出并发布第 3 条同款（基于对标或自家**高赞热评痛点**反推） | `scripts/analyze_viral_video.py` + 原创脚本 | 精准痛点答疑同款（验证评论与完播） |
-| **周日** | 复盘本周 3 条数据，保留跑赢的模型、淘汰无效方向 | `douyin-open-cli video list` + `comment list` | 本周复盘记录 + 下周对标关键词调整 |
+| **周日** | 复盘本周 3 条数据，保留跑赢的模型、淘汰无效方向 | `douyin-open-cli video list` | 本周复盘记录 + 下周对标方向调整 |
 
 ---
 
